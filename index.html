@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine 14/2 💖</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<div id="hearts"></div>
+
+<!-- SLIDE 1 -->
+<section class="slide active">
+  <h1>💌 Happy Valentine’s Day</h1>
+  <p class="date">14 / 2</p>
+  <button onclick="start()">Mở thiệp 💖</button>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide">
+  <p class="text">
+   gửi em cô bé đáng yêu chúc em một ngày Valentine’s thật nhiều niềm vui và ý nghĩa anh xin lỗi vì anh không thể bên cạnh em ngày này 
+   cố lên em nhé anh sẽ luôn mãi sau em chúc em ngày càng xinh đẹp hơn trong anh💗
+
+  </p>
+  <button onclick="nextSlide()">Tiếp ➜</button>
+</section>
+
+<!-- SLIDE 3 -->
+<!-- SLIDE 3 – ALBUM ẢNH -->
+<<!-- SLIDE 3 – ALBUM ẢNH + VIDEO -->
+<section class="slide">
+  <div class="slider">
+    <div class="slides">
+
+      <img src="img/1.jpg">
+      <img src="img/2.jpg">
+
+      <!-- VIDEO -->
+      <video controls playsinline>
+        <source src="img/love.mp4" type="video/mp4">
+      </video>
+
+      <img src="img/3.jpg">
+
+    </div>
+  </div>
+
+  <p class="caption">Những khoảnh khắc anh trân trọng nhất 💗</p>
+  <button onclick="nextSlide()">Tiếp ➜</button>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide">
+  <p class="text">
+    anh đã phải chờ đợi rất lâu<br>
+    để có thể nói lên được với em những câu này <br><br>
+    em đồng ý làm người yêu anh nhé💖
+  </p>
+
+  <div class="buttons">
+    <button class="yes" onclick="yes()">💖 Đồng ý</button>
+    <button id="thinkBtn" class="think" ontouchstart="runAway()">🙈 Suy nghĩ</button>
+  </div>
+
+  <p id="result"></p>
+</section>
+
+<script>
+let slides = document.querySelectorAll('.slide');
+let index = 0;
+
+/* mở thiệp + bật nhạc */
+function start(){
+  document.getElementById('bgMusic').play();
+  nextSlide();
+}
+
+function nextSlide(){
+  slides[index].classList.remove('active');
+  index++;
+  slides[index].classList.add('active');
+}
+
+/* ĐỒNG Ý → TIM BAY DÀY */
+function yes(){
+  document.getElementById('result').innerHTML =
+    "🥰 Cảm ơn em vì đã đến bên anh 💕";
+
+  // Tim bay dày hơn
+  let burst = setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = "2s";
+    document.getElementById("hearts").appendChild(heart);
+    setTimeout(() => heart.remove(), 2500);
+  }, 80);
+
+  setTimeout(() => clearInterval(burst), 3000);
+
+  // Hiện lời nhắn bí mật
+  setTimeout(() => {
+    document.getElementById("secretBox").classList.add("show");
+  }, 1500);
+}
+
+function closeSecret(){
+  document.getElementById("secretBox").classList.remove("show");
+}
+
+/* SUY NGHĨ → CHẠY TRỐN (MOBILE) */
+function runAway(){
+  const btn = document.getElementById("thinkBtn");
+  const maxX = window.innerWidth - btn.offsetWidth;
+  const maxY = window.innerHeight - btn.offsetHeight;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  btn.style.position = "fixed";
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+/* TIM BAY NHẸ LIÊN TỤC */
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+  document.getElementById("hearts").appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 400);
+</script>
+<!-- LỜI NHẮN BÍ MẬT -->
+<div id="secretBox">
+  <div class="secret-content">
+    <h2>💌 lời thì thầm của anh</h2>
+    <p>
+      Cảm ơn em vì đã cho anh một cơ hội.<br>
+      và chắc chắn là anh sẽ không để em phải thất vọng,<br>
+      hãy cùng nhau vun đắp cho cuộc tình của chúng mình em nhé…<br><br>
+      💖 Anh yêu em 💖
+    </p>
+    <button onclick="closeSecret()">🥰</button>
+  </div>
+</div>
+
+</body>
+</html>
